@@ -6,6 +6,13 @@
 export const CONTENT_TYPES = ["case-study", "teardown", "ux", "note"] as const;
 export type ContentType = (typeof CONTENT_TYPES)[number];
 
+export const TYPE_SINGULAR: Record<ContentType, string> = {
+  "case-study": "Case study",
+  teardown: "Teardown",
+  ux: "UI/UX",
+  note: "Note",
+};
+
 export interface Metric {
   label: string;
   value: string;
@@ -46,6 +53,13 @@ export function getRelated(items: ContentItem[], current: ContentItem, max = 4):
     .sort((a, b) => b.shared - a.shared || (a.item.date < b.item.date ? 1 : -1))
     .slice(0, max)
     .map((x) => x.item);
+}
+
+export function getFeatured(items: ContentItem[], max = 6): ContentItem[] {
+  return items
+    .filter((i) => i.featured)
+    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
+    .slice(0, max);
 }
 
 export function filterContent<T extends { type: ContentType; tags: string[] }>(

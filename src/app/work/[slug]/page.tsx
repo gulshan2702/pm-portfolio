@@ -5,16 +5,9 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import { BrowserWindow, type BrowserTab } from "@/components/BrowserWindow";
 import { MetricsStrip } from "@/components/MetricsStrip";
 import { Note } from "@/components/Note";
-import { getBySlug, getRelated, hrefFor, loadAll } from "@/lib/content";
+import { getBySlug, getRelated, hrefFor, loadAll, TYPE_SINGULAR } from "@/lib/content";
 
 export const dynamicParams = false;
-
-const TYPE_LABEL = {
-  "case-study": "Case study",
-  teardown: "Teardown",
-  ux: "UI/UX",
-  note: "Note",
-} as const;
 
 export function generateStaticParams() {
   return loadAll()
@@ -52,7 +45,7 @@ export default async function PiecePage({ params }: PageProps<"/work/[slug]">) {
         <div className="grid lg:grid-cols-[1fr_240px]">
           <article className="px-6 py-8 sm:px-10">
             <p className="text-sm font-semibold text-ink-soft">
-              {TYPE_LABEL[item.type]}
+              {TYPE_SINGULAR[item.type]}
               {item.tags.length > 0 && <span className="font-normal">, {item.tags.join(", ")}</span>}
             </p>
             <h1 className="mt-2 max-w-[22ch] text-4xl sm:text-5xl">{item.title}</h1>
@@ -89,7 +82,7 @@ export default async function PiecePage({ params }: PageProps<"/work/[slug]">) {
                       className="block rounded-lg border border-line bg-paper px-3 py-2 text-sm hover:border-blue"
                     >
                       <span className="font-semibold">{r.title}</span>
-                      <span className="block text-ink-soft">{TYPE_LABEL[r.type]}</span>
+                      <span className="block text-ink-soft">{TYPE_SINGULAR[r.type]}</span>
                     </Link>
                   </li>
                 ))}

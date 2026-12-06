@@ -6,6 +6,7 @@ import {
   allTags,
   filterContent,
   hrefFor,
+  TYPE_SINGULAR,
   type ContentItem,
   type ContentType,
 } from "@/lib/content-utils";
@@ -17,13 +18,6 @@ const TYPE_LABEL: Record<ContentType, string> = {
   teardown: "Teardowns",
   ux: "UI/UX",
   note: "Notes",
-};
-
-const TYPE_SINGULAR: Record<ContentType, string> = {
-  "case-study": "Case study",
-  teardown: "Teardown",
-  ux: "UI/UX",
-  note: "Note",
 };
 
 const chip = (on: boolean) =>

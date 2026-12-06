@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import path from "node:path";
-import { allTags, filterContent, getRelated, hrefFor, loadAll, parseContentFile, type ContentItem } from "../src/lib/content";
+import { allTags, filterContent, getFeatured, getRelated, hrefFor, loadAll, parseContentFile, type ContentItem } from "../src/lib/content";
 
 const okDir = path.join(__dirname, "fixtures/content/ok");
 const dupDir = path.join(__dirname, "fixtures/content/dup");
@@ -135,5 +135,39 @@ describe("filterContent and allTags", () => {
 
   it("allTags of an empty list is []", () => {
     expect(allTags([])).toEqual([]);
+  });
+});
+
+describe("getFeatured", () => {
+  const piece = (slug: string, featured: boolean, date: string): ContentItem => ({
+    title: slug,
+    slug,
+    type: "case-study",
+    summary: "",
+    date,
+    tags: [],
+    featured,
+    published: true,
+    metrics: [],
+    body: "",
+  });
+
+  it("returns only featured items, newest first", () => {
+    const items = [piece("old", true, "2025-01-01"), piece("plain", false, "2026-05-01"), piece("new", true, "2026-02-01")];
+    expect(getFeatured(items).map((i) => i.slug)).toEqual(["new", "old"]);
+  });
+
+  it("caps at max", () => {
+    const items = [1, 2, 3, 4].map((n) => piece(`p${n}`, true, `2026-0${n}-01`));
+    expect(getFeatured(items, 2)).toHaveLength(2);
+  });
+
+  it("defaults to a cap of 6", () => {
+    const items = Array.from({ length: 9 }, (_, n) => piece(`p${n}`, true, `2026-01-0${n + 1}`));
+    expect(getFeatured(items)).toHaveLength(6);
+  });
+
+  it("returns [] when nothing is featured", () => {
+    expect(getFeatured([piece("a", false, "2026-01-01")])).toEqual([]);
   });
 });
