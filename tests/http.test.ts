@@ -19,4 +19,18 @@ describe("readJsonLimited", () => {
   it("returns undefined for an empty body", async () => {
     expect(await readJsonLimited(post(""))).toBeUndefined();
   });
+
+  it("stops reading a streamed body once the limit is passed, without trusting Content-Length", async () => {
+    let pulled = 0;
+    const stream = new ReadableStream<Uint8Array>({
+      pull(controller) {
+        pulled++;
+        if (pulled > 1000) return controller.close();
+        controller.enqueue(new TextEncoder().encode("x".repeat(100)));
+      },
+    });
+    const req = new Request("http://localhost/api/x", { method: "POST", body: stream, duplex: "half" } as RequestInit);
+    expect(await readJsonLimited(req, 1000)).toBeUndefined();
+    expect(pulled).toBeLessThan(50);
+  });
 });
