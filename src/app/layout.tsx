@@ -4,7 +4,7 @@ import "./globals.css";
 import { PageViewBeacon } from "@/components/PageViewBeacon";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { site } from "@/lib/site";
+import { site, siteUrl } from "@/lib/site";
 
 const display = Bricolage_Grotesque({
   variable: "--font-display",
@@ -19,12 +19,20 @@ const body = Figtree({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: `${site.name}: product work, with receipts`,
     template: `%s | ${site.name}`,
   },
   description:
     "Case studies, teardowns and tools from a technical consultant moving into product management.",
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    title: `${site.name}: product work, with receipts`,
+    description:
+      "Case studies, teardowns and tools from a technical consultant moving into product management.",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
