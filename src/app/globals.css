@@ -94,3 +94,72 @@ h3 {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ===== Piece (case study) reading styles ===== */
+.piece-body {
+  max-width: 560px;
+}
+.piece-body h2 {
+  font-size: 1.6rem;
+  margin: 2.4rem 0 0.5rem;
+}
+.piece-body h3 {
+  font-size: 1.2rem;
+  margin: 1.8rem 0 0.4rem;
+}
+.piece-body p,
+.piece-body li {
+  line-height: 1.75;
+}
+.piece-body p {
+  margin: 0.9rem 0;
+}
+.piece-body ul,
+.piece-body ol {
+  margin: 0.9rem 0;
+  padding-left: 1.3rem;
+}
+.piece-body ul {
+  list-style: disc;
+}
+.piece-body ol {
+  list-style: decimal;
+}
+.piece-body a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.piece-body blockquote {
+  border-left: 4px solid var(--blue);
+  padding-left: 1rem;
+  color: var(--ink-soft);
+  margin: 1.2rem 0;
+}
+.piece-body code {
+  background: var(--board);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+  font-size: 0.92em;
+}
+
+/* Margin notes: inline callout by default, true margin note on very wide screens */
+.piece-note {
+  background: var(--sticky-yellow);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  padding: 0.7rem 0.9rem;
+  margin: 1.2rem 0;
+  box-shadow: 0 3px 8px rgba(30, 30, 60, 0.12);
+}
+@media (min-width: 1280px) {
+  .piece-note {
+    float: right;
+    clear: right;
+    width: 220px;
+    margin: 0.3rem -250px 1rem 0;
+    transform: rotate(1.5deg);
+  }
+}
