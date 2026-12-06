@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import path from "node:path";
-import { getRelated, hrefFor, loadAll, parseContentFile, type ContentItem } from "../src/lib/content";
+import { allTags, filterContent, getRelated, hrefFor, loadAll, parseContentFile, type ContentItem } from "../src/lib/content";
 
 const okDir = path.join(__dirname, "fixtures/content/ok");
 const dupDir = path.join(__dirname, "fixtures/content/dup");
@@ -98,5 +98,42 @@ describe("hrefFor", () => {
     expect(hrefFor({ type: "case-study", slug: "b" })).toBe("/work/b");
     expect(hrefFor({ type: "teardown", slug: "c" })).toBe("/work/c");
     expect(hrefFor({ type: "ux", slug: "d" })).toBe("/work/d");
+  });
+});
+
+describe("filterContent and allTags", () => {
+  const card = (slug: string, type: ContentItem["type"], tags: string[]) => ({ slug, type, tags });
+  const items = [
+    card("a", "case-study", ["metrics", "prioritisation"]),
+    card("b", "teardown", ["metrics", "ux"]),
+    card("c", "case-study", ["ux"]),
+  ];
+
+  it("filterContent by type returns only that type", () => {
+    expect(filterContent(items, { type: "case-study" }).map((i) => i.slug)).toEqual(["a", "c"]);
+  });
+
+  it("filterContent by tag returns only items with that tag", () => {
+    expect(filterContent(items, { tag: "ux" }).map((i) => i.slug)).toEqual(["b", "c"]);
+  });
+
+  it("filterContent with both applies both", () => {
+    expect(filterContent(items, { type: "case-study", tag: "ux" }).map((i) => i.slug)).toEqual(["c"]);
+  });
+
+  it("filterContent with no filters returns everything", () => {
+    expect(filterContent(items, {})).toHaveLength(3);
+  });
+
+  it("filterContent on an empty list returns []", () => {
+    expect(filterContent([], { type: "note", tag: "x" })).toEqual([]);
+  });
+
+  it("allTags returns sorted unique tags", () => {
+    expect(allTags(items)).toEqual(["metrics", "prioritisation", "ux"]);
+  });
+
+  it("allTags of an empty list is []", () => {
+    expect(allTags([])).toEqual([]);
   });
 });
