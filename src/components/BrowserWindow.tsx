@@ -35,7 +35,7 @@ export function BrowserWindow({
               key={tab.href}
               href={tab.href}
               aria-current={tab.active ? "page" : undefined}
-              className={`max-w-[11rem] truncate rounded-t-lg px-4 py-2 text-xs font-semibold ${
+              className={`inline-flex min-h-11 max-w-[11rem] items-center truncate rounded-t-lg px-4 text-xs font-semibold ${
                 tab.active ? "bg-paper" : "bg-[var(--chrome)] hover:bg-white"
               }`}
             >

@@ -181,7 +181,7 @@ export function RiceTool() {
         )}
 
         <details className="mt-6 rounded-xl border border-line bg-paper p-4 text-sm">
-          <summary className="min-h-6 cursor-pointer font-semibold">When RICE helps, and when it misleads</summary>
+          <summary className="flex min-h-11 cursor-pointer items-center font-semibold">When RICE helps, and when it misleads</summary>
           <p className="mt-2">
             Score = reach × impact × confidence ÷ effort. It helps when you must compare many ideas
             fast and the team disagrees about gut feel: it makes the assumptions visible.
