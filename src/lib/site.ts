@@ -18,9 +18,12 @@ export const site = {
   name: "Gulshan Kumar",
   role: "Technical consultant in product operations, moving into product management",
   links: {
-    linkedin: "TODO: add LinkedIn URL",
+    linkedin: "https://www.linkedin.com/in/gulshan-kumar-s-52978a1a0/",
     github: "https://github.com/gulshan2702",
-    email: "TODO: add public email",
+    email: "mailto:itsgulshan2702@gmail.com",
+    emailAddress: "itsgulshan2702@gmail.com",
+    phone: "8050991314",
+    whatsappMessage: "Hi Gulshan, I came across your portfolio and would like to connect.",
     resume: "TODO: add resume PDF path",
   },
   nav: [
