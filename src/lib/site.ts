@@ -1,0 +1,63 @@
+export type StickyColor = "yellow" | "pink" | "green";
+
+export interface Sticky {
+  id: string;
+  text: string;
+  color: StickyColor;
+  /** percent of board width / height */
+  x: number;
+  y: number;
+  rotate: number;
+}
+
+/**
+ * Anything that still starts with "TODO" is a value Gulshan has not supplied
+ * yet. `hasLink` keeps those from rendering as broken links.
+ */
+export const site = {
+  name: "Gulshan Kumar",
+  role: "Technical consultant in product operations, moving into product management",
+  links: {
+    linkedin: "TODO: add LinkedIn URL",
+    github: "https://github.com/gulshan2702",
+    email: "TODO: add public email",
+    resume: "TODO: add resume PDF path",
+  },
+  nav: [
+    { label: "Work", href: "/work" },
+    { label: "Notes", href: "/notes" },
+    { label: "Playground", href: "/playground" },
+    { label: "About", href: "/about" },
+    { label: "Contact", href: "/contact" },
+  ],
+  stickies: [
+    {
+      id: "accounts",
+      text: "40+ accounts, one owner. Ask me how it works.",
+      color: "yellow",
+      x: 56,
+      y: 12,
+      rotate: -3,
+    },
+    {
+      id: "roles",
+      text: "Open to APM and Product Analyst roles",
+      color: "pink",
+      x: 79,
+      y: 26,
+      rotate: 4,
+    },
+    {
+      id: "nps",
+      text: "NPS up 20 points. The story is in the case study.",
+      color: "green",
+      x: 52,
+      y: 44,
+      rotate: 2,
+    },
+  ] satisfies Sticky[],
+} as const;
+
+export function hasLink(url: string): boolean {
+  return /^(https?:\/\/|mailto:|\/)/.test(url);
+}
